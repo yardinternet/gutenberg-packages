@@ -34,7 +34,9 @@ const IconPickerControl = ( { onChange, icon } ) => {
 		if ( ! response ) {
 			return;
 		}
-		if ( response.errors ) {
+		if ( response.errors || ! response.data?.searchPaginated?.icons ) {
+			setSearchResults( () => [] );
+			setOpen( () => false );
 			return showErrorNotice();
 		}
 
@@ -57,7 +59,8 @@ const IconPickerControl = ( { onChange, icon } ) => {
 	};
 
 	const getFontAwesomeIcons = ( search ) => {
-		const query = `{ searchPaginated(version: "7.x", pageSize: 50, query: "${ search }") 
+		const query = `query ($search: String!) {
+			searchPaginated(version: "7.x", pageSize: 50, query: $search)
 			{ 
 				icons { 
 					id 
@@ -81,7 +84,7 @@ const IconPickerControl = ( { onChange, icon } ) => {
 				'Content-Type': 'application/json',
 				Accept: 'application/json',
 			},
-			body: JSON.stringify( { query } ),
+			body: JSON.stringify( { query, variables: { search } } ),
 		} )
 			.then( ( res ) => res.json() )
 			.catch( () => showErrorNotice() );
@@ -90,12 +93,16 @@ const IconPickerControl = ( { onChange, icon } ) => {
 	const convertResponseToClassnames = ( response ) => {
 		const { free, pro } = response.familyStylesByLicense;
 		const seen = new Set();
-		const familyStyles = [ ...free, ...pro ].filter( ( style ) => {
-			const key = `${ style.family }:${ style.style }`;
-			if ( seen.has( key ) ) return false;
-			seen.add( key );
-			return true;
-		} );
+		const familyStyles = [ ...( free ?? [] ), ...( pro ?? [] ) ].filter(
+			( style ) => {
+				const key = `${ style.family }:${ style.style }`;
+				if ( seen.has( key ) ) {
+					return false;
+				}
+				seen.add( key );
+				return true;
+			}
+		);
 
 		// Convert allowed styles to the same format as the API response
 		const mappedAllowedStyles = allowedStyles.map( ( style ) => {

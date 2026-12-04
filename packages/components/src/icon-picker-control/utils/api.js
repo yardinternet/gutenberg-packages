@@ -9,7 +9,8 @@
  * @see https://fontawesome.com/docs/apis/graphql/objects#familystyle
  */
 export const getFontAwesomeIcons = async ( search ) => {
-	const query = `{ searchPaginated(version: "7.x", query: "${ search }", pageSize: 50)
+	const query = `query ($search: String!) {
+		searchPaginated(version: "7.x", query: $search, pageSize: 50)
 		{
 			icons {
 				id
@@ -34,7 +35,7 @@ export const getFontAwesomeIcons = async ( search ) => {
 				'Content-Type': 'application/json',
 				Accept: 'application/json',
 			},
-			body: JSON.stringify( { query } ),
+			body: JSON.stringify( { query, variables: { search } } ),
 		} );
 
 		const data = res.json();
