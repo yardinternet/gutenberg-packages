@@ -2,18 +2,18 @@
  * WordPress dependencies
  */
 import { MediaPlaceholder, InspectorControls } from '@wordpress/block-editor';
-import {
-	Spinner,
-	FocalPointPicker,
-	PanelBody,
-	Placeholder,
-} from '@wordpress/components';
+import { Spinner, PanelBody, Placeholder } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
 /**
  * External dependencies
  */
 import { useMedia } from '@yardinternet/gutenberg-hooks';
+
+/**
+ * Internal dependencies
+ */
+import { ImageFocalPointPicker } from '../image-focal-point-picker/index.jsx';
 
 export const Image = ( props ) => {
 	const {
@@ -83,14 +83,11 @@ export const Image = ( props ) => {
 			{ shouldDisplayFocalPointPicker && (
 				<InspectorControls>
 					<PanelBody title={ __( 'Afbeelding focuspunt' ) }>
-						<FocalPointPicker
-							label={ __(
-								'Kies het focuspunt van de afbeelding'
-							) }
-							url={ imageUrl }
+						<ImageFocalPointPicker
+							id={ id }
+							size={ size }
 							value={ objectPosition }
 							onChange={ onChangeFocalPoint }
-							onDrag={ onChangeFocalPoint }
 						/>
 					</PanelBody>
 				</InspectorControls>
