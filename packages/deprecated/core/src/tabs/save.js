@@ -16,7 +16,7 @@ function save( { attributes } ) {
 	} );
 
 	return (
-		<div id="tab-container" { ...blockProps }>
+		<div { ...blockProps }>
 			<ul className="nav nav-tabs" role="tablist">
 				{ innerblocks.map( ( block ) => (
 					<li
