@@ -26,9 +26,8 @@ export const convertResponseToClassnames = (
  * @param {Object} response - The response from the Font Awesome API.
  */
 const getAllFamilyStyles = ( response ) => {
-	const freeFamilyStyles = response.familyStylesByLicense.free;
-	const proFamilyStyles = response.familyStylesByLicense.pro;
-	const allFamilyStyles = freeFamilyStyles.concat( proFamilyStyles );
+	const { free, pro } = response.familyStylesByLicense;
+	const allFamilyStyles = [ ...( free ?? [] ), ...( pro ?? [] ) ];
 
 	// Remove duplicated familyStyles
 	return allFamilyStyles.filter(

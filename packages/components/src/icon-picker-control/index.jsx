@@ -62,26 +62,27 @@ export const IconPickerControl = ( {
 				return;
 			}
 
-			const result = response?.data?.search.reduce(
-				( iconResults, iconData ) => {
-					convertResponseToClassnames(
-						iconData,
-						allowedFamilyStyles
-					).forEach( ( value ) => {
-						iconResults.push( value );
-					} );
-
-					return iconResults;
-				},
-				[]
-			);
-			if ( ! result ) {
-				return;
+			const icons = response?.data?.searchPaginated?.icons;
+			if ( response.errors || ! icons ) {
+				throw new Error( 'Font Awesome search failed' );
 			}
+
+			const result = icons.reduce( ( iconResults, iconData ) => {
+				convertResponseToClassnames(
+					iconData,
+					allowedFamilyStyles
+				).forEach( ( value ) => {
+					iconResults.push( value );
+				} );
+
+				return iconResults;
+			}, [] );
 
 			setSearchResults( result );
 			setOpen( true );
 		} catch ( err ) {
+			setSearchResults( [] );
+			setOpen( false );
 			return showErrorNotice();
 		}
 	};
@@ -121,6 +122,7 @@ export const IconPickerControl = ( {
 					searchFontAwesomeIcons( searchValue );
 				} }
 				ref={ setPopoverAnchor }
+				__nextHasNoMarginBottom
 			/>
 
 			{ displayAsPopover && searchInput && isOpen && (
