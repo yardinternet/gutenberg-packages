@@ -166,6 +166,9 @@ importers:
             '@sentry/browser':
                 specifier: ^7.120.4
                 version: 7.120.4
+            '@wordpress/icons':
+                specifier: ^11.8.0
+                version: 11.8.0(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
             '@yardinternet/gutenberg-editor-components':
                 specifier: file:../editor-components
                 version: link:../editor-components

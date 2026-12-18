@@ -3,11 +3,12 @@
  */
 import { Fragment } from '@wordpress/element';
 import { Placeholder } from '@wordpress/components';
+import { mapMarker } from '@wordpress/icons';
 import { __ } from '@wordpress/i18n';
 
 const mapKeyNotFound = () => {
 	return (
-		<Placeholder icon="location-alt" label={ __( 'Map' ) }>
+		<Placeholder icon={ mapMarker } label={ __( 'Map' ) }>
 			<Fragment>
 				<div className="">
 					{ __(

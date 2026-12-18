@@ -18,6 +18,7 @@
 	},
 	"dependencies": {
 		"@sentry/browser": "^7.120.4",
+		"@wordpress/icons": "^11.8.0",
 		"@yardinternet/gutenberg-editor-components": "file:../editor-components",
 		"classnames": "^2.5.1",
 		"debounce-promise": "^3.1.2",
