@@ -4,6 +4,7 @@
 import { RichText } from '@wordpress/block-editor';
 import { Fragment } from '@wordpress/element';
 import { Placeholder } from '@wordpress/components';
+import { share } from '@wordpress/icons';
 import { __ } from '@wordpress/i18n';
 
 /**
@@ -71,7 +72,7 @@ const Edit = ( props ) => {
 		<Fragment>
 			<Inspector key="inspector" { ...{ setAttributes, ...props } } />
 			{ isSelected ? (
-				<Placeholder icon="share-alt" label={ __( 'Icoon' ) }>
+				<Placeholder icon={ share } label={ __( 'Icoon' ) }>
 					<div className="components-placeholder__label yard-blocks-fontawesome__label">
 						{ __( 'Selecteer icoon:' ) }
 					</div>

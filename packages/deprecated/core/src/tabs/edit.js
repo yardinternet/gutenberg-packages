@@ -27,6 +27,7 @@ import {
 	ToolbarGroup,
 } from '@wordpress/components';
 import { createBlock, cloneBlock } from '@wordpress/blocks';
+import { close, copy } from '@wordpress/icons';
 import { __ } from '@wordpress/i18n';
 
 /**
@@ -190,7 +191,7 @@ function Edit( {
 									{ active && (
 										<ButtonGroup className="d-flex">
 											<Button
-												icon="admin-page"
+												icon={ copy }
 												label={ __(
 													'Dupliceer tabblad'
 												) }
@@ -202,7 +203,7 @@ function Edit( {
 												}
 											/>
 											<Button
-												icon="no"
+												icon={ close }
 												label={ __(
 													'Verwijder tabblad'
 												) }
